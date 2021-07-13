@@ -6,6 +6,10 @@ TolTEC is in the alpha-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue. 
 
+### 2021-07-11
+
+Added a new mapping pattern "Rastajous" to the simulator. The example config can be found here: https://github.com/toltec-astro/tolteca/blob/aeba68d263d25254b65105951c9a0d6e06925759/tolteca/data/examples/60_simu.yaml#L35
+
 ### 2021-07-10
 
 Added tolteca command `tolteca check` that checks the installation and configuration and outputs a summary for potential issues and the fix.
