@@ -8,7 +8,12 @@ The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page ke
 
 ### 2021-07-20
 
-Fixed pointing errors in citlali that were leading to the final maps being offset from the input WCS pointing.  Flipped output maps along the x direction to match input orientation due to CCFITS output formatting.  Added in calibration correction to citlali. Added in 'a_fwhm' and 'b_fwhm' to the 'lali' and 'beammap' classes within citlali for kernel maps.  A signal-to-noise map has also been added into the output FITS files for science maps only. 
+Updates and fixes to citlali:
+- Fixed pointing errors in citlali that were leading to the final maps being offset from the input WCS pointing.
+- Flipped output maps along the x direction to match input orientation due to CCFITS output formatting.
+- Added in calibration correction to citlali.
+- Added in 'a_fwhm' and 'b_fwhm' to the 'lali' and 'beammap' classes within citlali for kernel maps.  
+- A signal-to-noise map has also been added into the output FITS files for science maps only. 
 
 ### 2021-07-13
 
