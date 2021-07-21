@@ -6,6 +6,11 @@ TolTEC is in the alpha-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue. 
 
+### 2021-07-21
+
+Updates and fixes to `citlali`:
+- Adjusted the order by which variables are read from the apt table within `citlali.` It will now run correctly with the trimmed apt ecsv table produced by `tolteca reduce.`
+
 ### 2021-07-20
 
 Updates and fixes to `citlali`:
