@@ -6,6 +6,19 @@ TolTEC is in the alpha-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue. 
 
+### 2021-08-03
+
+The tolteca simu command line interface now accepts arguments that overrides the entries set in the YAML config files.
+
+In particular, the new option "exports_only" is added for the simulator to export the mapping pattern as LMT Observation Tool (LMTOT) scripts. Currently, only Lissajous and Raster map are supported. We are working on adding more.
+
+To export, run the follows:
+
+```
+$ tolteca simu --exports_only
+```
+This will print the exported LMT OT script on screen, and also write the file named `{jobkey}*_exported.lmtot` in the output directory.
+
 ### 2021-07-21
 
 Updates and fixes to `citlali`:
