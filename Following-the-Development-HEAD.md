@@ -6,6 +6,11 @@ TolTEC is in the alpha-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue. 
 
+### 2021-08-09
+
+The cmake installation step for CCFITS in `citlali` broke due to an out-of-date version being referenced.  Do a git pull in citlali/common_utils/cmake to get the updated version of CCFITS.cmake.
+
+
 ### 2021-08-03
 
 The tolteca simu command line interface now accepts arguments that overrides the entries set in the YAML config files.
