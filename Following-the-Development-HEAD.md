@@ -4,7 +4,12 @@
 
 TolTEC is in the alpha-release and is still in active development.
 
-The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue. 
+The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue.
+
+### 2021-08-11
+Compilation of `citlali` with llvm 12.01 failed due to an invalid option in llvm-ranlib.  The option has been removed in the latest version of `citlali`.
+
+The CCfits.cmake file in `citlali` has been updated to account for further issues preventing the compiler from finding cfitsio.h.  Pull the latest citlali/common_utils/cmake version for this fix.
 
 ### 2021-08-09
 
