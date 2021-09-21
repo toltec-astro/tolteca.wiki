@@ -10,6 +10,10 @@ The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page ke
 
 The version v0.2.0 is released with a complete rework of the config loading system and commandline API.
 
+To update, reinstall *both* tollan and tolteca with `--upgrade` switch, if installed via pip.
+
+For installation via git clone, do `git pull` in both tollan repo and tolteca repo.
+
 The tolteca workdir created in previous version will stop work. An error message will be shown with instructions of how to proceed
 for the migration when you attempt run simu or reduce after updating to v0.2.0
 
