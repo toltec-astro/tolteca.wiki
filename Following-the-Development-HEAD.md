@@ -8,7 +8,7 @@ The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page ke
 
 ### 2021-10-28
 
-Version v1.x of `citlali` has been released and is now public.  This version is a complete refactor of `citlali` and integrates the refactored common_utils library now called `tula`, as well as the CONAN C++ package manager.  Please review the README.rst file (https://github.com/toltec-astro/citlali/blob/v1.x/README.rst) in the `citlali` repository to see the changes to the install instructions and base requirements.  `Citlali` v1.0 uses C++-20 and an update to compiler versions (LLVM 13+ or GCC 10+) may be required.
+Version v1.x of `citlali` has been released and is now public.  This version is a complete refactor of `citlali` and integrates the refactored common_utils library now called `tula`, as well as the CONAN C++ package manager.  Please review the README.rst file (https://github.com/toltec-astro/citlali/blob/v1.x/README.rst) in the `citlali` repository to see the changes to the install instructions and base requirements.  `Citlali` v1.x uses C++-20 and an update to compiler versions (LLVM 13+ or GCC 10+) may be required.
 
 This version also uses a completely new yaml config file, an example of which can be found at https://github.com/toltec-astro/citlali/blob/v1.x/data/config.yaml.
 
