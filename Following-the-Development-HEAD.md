@@ -6,6 +6,13 @@ TolTEC is in the alpha-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue.
 
+### 2021-10-28
+
+Version v1.x of `citlali` has been released and is now public.  This version is a complete refactor of `citlali` and integrates the refactored common_utils library now called `tula`, as well as the CONAN c++ package manager.  Please review the README.rst file in the `citlali` repository to see the changes to the install instructions and base requirements.
+
+Many features of `citlali` v1.x are still in the debugging and deployment phase and will continue to be updated and released in the near future as they are completed and issues are fixed.  This version also uses a completely new yaml config file, an example of which can be found in citlali/data/config.yaml.
+
+
 ### 2021-09-21 (BREAKING CHANGE)
 
 The version v0.2.0 is released with a complete rework of the config loading system and commandline API.
