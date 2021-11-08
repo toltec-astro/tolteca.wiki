@@ -6,6 +6,41 @@ TolTEC is in the alpha-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue.
 
+### 2021-11-08 (BREAKING CHANGE)
+
+The `tolteca` version v0.3.0 is released. The API of the `tolteca.reduce` is re-worked to allow future extension and custom reduction steps and pipelining at the high level (Python based workflow). This version only support `citlali >=1.0`.
+
+Also enabled in this version is the TOAST3 (https://github.com/hpc4cmb/toast/tree/toast3) atmosphere fluctuation model.
+
+This changes breaks existing config.yaml files which are detailed below:
+
+#### tolteca workdir
+
+Old tolteca workdir can still be used. However, newly created workdir from `tolteca setup` will contain updated config entry schema documentation `doc/00_config_dict_references.txt` and updated example files `doc/*.yaml`.
+
+In particular, the example file `doc/70_redu_simulated_data.yaml` contains extensive inline comments explaining the new reduce config dict.
+
+#### reduce config dict
+
+The old `??_reduce.yaml` file needs to be updated following the schema defined in `tolteca.reduce.ReduConfig`.
+For those who reduce the simulated data, the example file `doc/70_redu_simulated_data.yaml` can be used, after modifying the `reduce.inputs[0].path` to the simulated data output path (i.e., the `simu.jobkey` in the `??_simu.yaml` file).
+
+#### TOAST3 ATM fluctuation model
+
+The simulator can produce simulated data with TOAST3 atmosphere fluctuation model. To enable this feature, add in the simu config `toast_atm: true` under `simu` key:
+
+```
+simu:
+    <other simu config entries>
+    toast_atm: true
+```
+
+Note that `toltec_array_loading` source has to be disabled by commenting out the item in the `simu.inputs` list.
+
+Python package `toast3` has to be installed separately. As of now, we do not have sufficient documentation for end users to follow other than those provided in the its GitHub repo: https://github.com/hpc4cmb/toast/tree/toast3.
+
+The TolTEC unity cluster shared TolTECA software environment is updated and can run the TOAST3 ATM simulation.
+
 ### 2021-10-28
 
 Version v1.x of `citlali` has been released and is now public.  This version is a complete refactor of `citlali` and integrates the refactored common_utils library now called `tula`, as well as the CONAN C++ package manager.  Please review the README.rst file (https://github.com/toltec-astro/citlali/blob/v1.x/README.rst) in the `citlali` repository to see the changes to the install instructions and base requirements.  `Citlali` v1.x uses C++-20 and an update to compiler versions (LLVM 13+ or GCC 10+) may be required.
