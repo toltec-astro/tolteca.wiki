@@ -6,6 +6,21 @@ TolTEC is in the alpha-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue.
 
+### 2021-11-09 (BREAKING HOTFIX)
+
+The config to enable TOAST atm model is revised. The ??_simu.yaml needs to be updated accordingly for enabling the TOAST atm model.
+
+To enable, edit in the `??_simu.yaml` `sources` list, `toltec_array_loading` config dict, `atm_model_name` to `toast`:
+
+```
+simu:
+    <other config entires ...>
+    sources:
+        - type: toltec_array_loading
+          atm_model_name: toast
+        - <other sources ...>
+```
+
 ### 2021-11-08 (BREAKING CHANGE)
 
 The `tolteca` version v0.3.0 is released. The API of the `tolteca.reduce` is re-worked to allow future extension and custom reduction steps and pipelining at the high level (Python based workflow). This version only support `citlali >=1.0`.
