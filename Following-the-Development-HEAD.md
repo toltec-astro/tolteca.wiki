@@ -21,6 +21,51 @@ The new simulator is invoked with `tolteca simu`, while the old simulator still 
 To see the full description of all config items, go to the `doc` folder of the workdir (created by `tolteca setup`), check
 `00_config_references.txt`.
 
+To migrate from old simulation config, the recommended way is to create new workdir, and copy over the old *_simu.yaml config, and
+edit it such that it works with the new config schema. Here is a list of items to be edited (not exhaust):
+
+* simu.instrument
+
+  It now accept `polarized: true|false` to enable or disable polarimetry simulation
+
+* simu.mapping
+
+  The `type` is now one of `raster`, `lissajous`, `rastajous`, `double_lissajous`, or `daisy` (daisy is not fully implemented yet).
+
+* simu.obs_params
+
+  `t_exp` can no-longer have unit of `cy`. To use the mapping pattern time as `t_exp`, set `t_exp: null`.
+
+* simu.perf_params
+
+   They are now more relevant than before. Take a look at the `00_config_references.txt` for the available items to set.
+
+* simu.sources
+
+  The `toltec_array_loading` source is renamed to `toltec_power_loading`.
+
+  The `colname_map` and `extname_map` in `image` and `point_source_catalog` sources are removed. To specify the data hdu or data column,
+  use `data_cols` or `data_exts` for the catalog and fits image. Example:
+
+  ```
+  - type: image
+    filepath: simu_image.fits
+    data_exts:
+    - extname: '{{array_name|upper}}_{{stokes_param}}'
+      stokes_param: ['I', 'Q']
+      array_name: ['a1100', 'a1400', 'a2000']
+  - type: point_source_catalog
+    filepath: simu_catalog.asc
+    name_col: 'name'
+    pos_cols: ['ra', 'dec']
+    data_cols:
+    - colname: 'flux_{{array_name}}_{{stokes_param}}'
+      stokes_param: ['I', 'Q', 'U']
+      array_name: ['a1100', 'a1400', 'a2000']
+  - type: toltec_power_loading
+    atm_model_name: am_q50
+  ```
+
 ### 2021-11-09 (BREAKING HOTFIX)
 
 The config to enable TOAST atm model is revised. The ??_simu.yaml needs to be updated accordingly for enabling the TOAST atm model.
