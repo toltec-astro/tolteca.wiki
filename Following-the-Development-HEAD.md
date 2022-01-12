@@ -18,6 +18,8 @@ To start using the new simulator, take a look at the example yaml files in https
 
 The new simulator is invoked with `tolteca simu`, while the old simulator still works, which is available with `tolteca simu0`
 
+**IMPORTANT**: The toast atm is not enabled yet for the new simu. So if you need to use TOAST3 atm fluctuations, run `simu0`!
+
 To see the full description of all config items, go to the `doc` folder of the workdir (created by `tolteca setup`), check
 `00_config_references.txt`.
 
