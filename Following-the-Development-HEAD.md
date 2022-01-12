@@ -6,6 +6,21 @@ TolTEC is in the alpha-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue.
 
+### 2022-01-12 (NEW VERSION, BREAKING CHANGE)
+
+The tolteca version v1.0.1 is released. The changes includes:
+
+* The polarimetry simulation
+* Change of simulator config
+* Completed config schema doc
+
+To start using the new simulator, take a look at the example yaml files in https://github.com/toltec-astro/tolteca/tree/main/tolteca/data/examples
+
+The new simulator is invoked with `tolteca simu`, while the old simulator still works, which is available with `tolteca simu0`
+
+To see the full description of all config items, go to the `doc` folder of the workdir (created by `tolteca setup`), check
+`00_config_references.txt`.
+
 ### 2021-11-09 (BREAKING HOTFIX)
 
 The config to enable TOAST atm model is revised. The ??_simu.yaml needs to be updated accordingly for enabling the TOAST atm model.
