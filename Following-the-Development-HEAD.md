@@ -6,6 +6,12 @@ TolTEC is in the alpha-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue.
 
+### 2022-02-02
+
+`citlali` has been updated so that it will now create sub-directories for each of the data products.  Running `citlali` once will create a sub-directory in the `tolteca reduce` directory called redu0.  Subsequent runs of `tolteca reduce` will create additional sub-directories called redu1, redu2, etc.  The redu sub-directories contain a directory for each obsnum and for the coadded data products if coadding is requested.
+
+These sub-directory names will change in future releases.
+
 ### 2022-01-20
 
 The latest version v1.0.2 has the TOAST atm model re-enabled in the simulator.
