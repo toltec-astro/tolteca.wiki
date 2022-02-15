@@ -6,6 +6,13 @@ TolTEC is in the alpha-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue.
 
+### 2022-02-15
+
+The kernel fits input option to `citlali` has been updated to allow for the FITS extension for the input kernel image to be selected at runtime.  To use this functionality, set `kernel, type` to image and `kernel, filepath` to the path and name of the file.  
+
+You will need to update your 70_reduce.yaml scripts to add the keyword `image_ext_name` under the kernel section (see https://github.com/toltec-astro/tolteca/blob/main/tolteca/data/examples/70_redu_simulated_data.yaml for an example). This can be any string that corresponds to an extension name in the input FITS file.
+
+
 ### 2022-02-02
 
 `citlali` has been updated so that it will now create sub-directories for each of the data products.  Running `citlali` once will create a sub-directory in the `tolteca reduce` directory called redu0.  Subsequent runs of `tolteca reduce` will create additional sub-directories called redu1, redu2, etc.  The redu sub-directories contain a directory for each obsnum and for the coadded data products if coadding is requested.
