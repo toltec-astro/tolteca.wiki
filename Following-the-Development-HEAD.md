@@ -61,6 +61,8 @@ web:
 
 Add the above snippet your tolteca workdir as 20_web.yaml, and run `tolteca web -a obs_planner_v0` will fire up the web server. Then visit in your browser 127.0.0.1:8050 to access the obs planner web page.
 
+For more general description of the tolteca.web, see the documentation here: https://toltec-astro.github.io/tolteca/tolteca/web.html
+
 ### 2022-02-15
 
 The kernel fits input option to `citlali` has been updated to allow for the FITS extension for the input kernel image to be selected at runtime.  To use this functionality, set `kernel, type` to image and `kernel, filepath` to the path and name of the file.  
