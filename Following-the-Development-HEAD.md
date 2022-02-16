@@ -29,6 +29,14 @@ To run the `obs_planner_v0`, additional dependency is required:
 $ pip install git+https://github.com/toltec-astro/dasha.git@dash2
 ```
 
+If any error occurs, please try updating the following packages first:
+
+```
+$ pip install --upgrade git+https://github.com/toltec-astro/tollan.git
+$ pip install --upgrade git+https://github.com/toltec-astro/kidsproc.git
+$ pip install --upgrade git+https://github.com/toltec-astro/tolteca.git
+```
+
 Also required is the `toltec_sensitivity` module, which does the sensitivity calculation. This module cannot be installed via `pip`, but with `git` only:
 
 ```
