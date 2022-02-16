@@ -2,9 +2,56 @@
 
 ## Following the HEAD
 
-TolTEC is in the alpha-release and is still in active development.
+TolTEC is in the beta-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue.
+
+### 2022-02-16
+
+The latest version v1.1.0 is released.
+
+In this version, the API of all `RuntimeBase` subclasses are cleaned up for better extendability.
+
+Also included in this version is the new `tolteca web` commandline interface that runs the web-based tools such as the TolTEC Observation Planner on local machine.
+
+#### Instructions for running the obs planner locally
+
+The obs planner has two versions:
+
+* A legacy version is (almost) identical to the one runs currently on toltecdr.astro.umass.edu, which is denoted as `obs_planner_v0`.
+* A WIP version that implements the pre-set templates of mapping patterns, which is denoted as `obs_planner`.
+
+As of right now, only the legacy version `obs_planner_v0` is fully functional.
+
+To run the `obs_planner_v0`, additional dependency is required:
+
+```
+$ pip install git+https://github.com/toltec-astro/dasha.git@dash2
+```
+
+Also required is the `toltec_sensitivity` module, which does the sensitivity calculation. This module cannot be installed via `pip`, but with `git` only:
+
+```
+$ git clone https://github.com/toltec-astro/toltec_sensitivity.git
+```
+Make note of the path of the cloned module repo, as it will be used in the config files we compose next.
+
+The `tolteca web` commandline interface works similarly to the other commandline interface, where user can supply config YAML files through workdir or use the `-c` global switch.
+
+Here is an example configuration section that configures the `obs_planner_v0` app:
+
+```
+web:
+  apps:
+  - name: obs_planner_v0
+    raster_model_length_max: 1.3 deg
+    lissajous_model_length_max: 7 arcmin
+    t_exp_max: 1.5 hr
+    toltec_sensitivity_module_path: /your/cloned/path/of/toltec_sensitivity
+    title_text: "My TolTEC Obs Planner"
+```
+
+Add the above snippet your tolteca workdir as 20_web.yaml, and run `tolteca web -a obs_planner_v0` will fire up the web server. Then visit in your browser 127.0.0.1:8050 to access the obs planner web page.
 
 ### 2022-02-15
 
