@@ -6,6 +6,15 @@ TolTEC is in the beta-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue.
 
+### 2022-03-28
+
+tolteca v1.2.2 released. In this version a number of issues in the simulator is addressed:
+
+1. The fluxscale factor. This is now calculated using the detector responsivity directly.
+2. The tune scheme. Previously the tune was done at the center of the observation and each detectors is tuned to the background loading they see. This introduces offsets in power loading zeropoint for the timestreams. In the new version I set this so all the detectors are tuned to the same power loading, which is consistent with the version v0 of the tolteca.simu.  I am still learning the implications of this, especially related to the PCA clean.
+
+There is no API change in this version.
+
 ### 2022-02-16
 
 The latest version v1.1.0 is released.
