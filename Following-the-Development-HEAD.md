@@ -6,6 +6,25 @@ TolTEC is in the beta-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue.
 
+### 2022-05-17
+
+`citlali` v1.2.1 has been released with the following changes:
+
+1. The config option "mapmaking, cunit" is now enabled and can accept either "MJy/Sr" or "mJy/beam" as input (these are case-sensitive for now).  This will make all maps, psds, histograms, and tables for science and pointing maps in the specified units.
+2. There has been a fix in the conversion between MJy/Sr to mJy/beam, which was a parameter in the primary HDU header.
+3. The config option "timestream, output, chunk_type" is now enabled and accepts either "rtc" or "ptc."  This lets you output either a raw timestream (after despike, filter, despike, calibration) or a processed timestream (after PCA cleaning).
+4. We have added beammap specific calibration items for boresight offsets, source photometry, and extinction.  These will not affect science/pointing observations and are optional, so if you aren't using beammap mode, you don't need to add them to 70_reduce.yaml file.  They are included in the example config.yaml file: https://github.com/toltec-astro/citlali/blob/89f047e50a03322b5eefb94e69740640ec42f8b6/data/config.yaml#L8
+5. Some adjustments to the noise maps have been made, fixing a bug in the map-making stage and in the Wiener filter.
+6. The Wiener filter has been updated.  When not using gaussian_template, the output flux now agrees better with expectations (kernel flux is no longer overestimated).
+7. Jinc map filter is now implemented.  This can be enabled by changing "mapmaking, method" to jinc.  There is still some iteration to be done on the parameters that control the shape of the filter.  It is also very slow compared to the naive map-maker and is currently prohibitively slow for large maps.  I'm not sure if this can be improved but it is under investigation.
+8. You may run into memory issues on large maps.  This does not appear to be a memory leak, but is due to the fact that citlali's average memory usage is higher than anticipated.  It isn't clear if this can be alleviated yet, so if you run into memory issues, try increasing the amount of memory you're using.
+9. There is a new map in the output files called coverage_bool_{STOKES_PARAM}.  This is a boolean map that is true where weight values are above the coverage_cut and false if they are below.  Apply this mask to the signal map to remove outlier values on the edge of the map.
+10. The HDU layer names have been updated.  They are now consistent between polarization and non-polarization reductions.  This means that for a non-polarized reduction, the signal map layer will now be called "signal_I" instead of "signal."
+11. The average noise PSD and average noise Histogram values have been added to the respective noise PSD and Histogram netcdf files.
+12. The WCS naxis parameters have been updated to have the correct number of axes (4).
+13. The WCS information has been removed from the primary HDU to match with conventions.
+14. The exposure time (t_exptime) has been added to the primary HDU header.
+
 ### 2022-03-28
 
 tolteca v1.2.2 released. In this version a number of issues in the simulator is addressed:
