@@ -6,6 +6,15 @@ TolTEC is in the beta-release and is still in active development.
 
 The `tolteca.simu` and `tolteca.reduce` interface is not stable and this page keeps track the latest breaking changes which may require the user to re-clone the repos, re-compile the source code, or re-run the simulation/reduction. Please re-visit this page frequently or if you find any issue.
 
+### 2022-05-20
+
+A few new features have been added to `citlali` v1.2.1:
+
+1. There is a new required config option "runtime, use_subdir."  If this is set to true,`citlali` will act as usual and make the red00, redu01 directories.  If false, it will not make a new sub-directory and put the obsnum and coadded directories into the output_dir.  Most will likely just want to leave this to true.
+2. The noise map FITS extension names have been fixed as have the PSD and histogram file variables when polarization is enabled.
+3. The units of each map have been added to their respective headers.  Conversions between mJy/beam and MJy/Sr are now both in the primary HDU.
+4. There have been some internal updates to how beamsize are handled.  This will slightly change the flux conversion (and the resulting fluxes for the signal maps) for the 1.4 mm and 2.0 mm arrays when mJy/beam is selected, but it is now consistent with the input apt table.
+
 ### 2022-05-17
 
 `citlali` v1.2.1 has been released with the following changes:
